@@ -6,7 +6,7 @@ A Progressive Web App that teaches a beginner how to surf in Counter-Strike, and
 
 ## How to view it
 
-- **Online:** link will be added here when the site is deployed.
+- **Online:** https://marqed4.github.io/surf-lab/
 - **From the ZIP:** unzip it and double click `final-project/index.html`. There is nothing to install or build.
 - **To test offline support and installing:** browsers only allow these over http, so use the online link or run:
 
