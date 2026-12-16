@@ -1,0 +1,147 @@
+/* Accessibility options: color schemes, font sizes, pointer, captions, and the Properties window itself */
+html[data-text="large"] { font-size: 118.75%; }
+html[data-text="xlarge"] { font-size: 137.5%; }
+html[data-text="large"] #desktop .desk-icon, html[data-text="large"] #desktop .task:not(.start) { font-size: 13px; }
+html[data-text="xlarge"] #desktop .desk-icon, html[data-text="xlarge"] #desktop .task:not(.start) { font-size: 15px; }
+html.bigIcons #desktop #desktop-icons { grid-template-rows: repeat(5, auto); grid-auto-flow: column; }
+html.bigIcons #desktop .desk-icon { width: 116px; font-size: 14px; }
+html.bigIcons #desktop .desk-icon img { width: 60px; height: 60px; padding: 10px; }
+html.bigPointer #desktop, html.bigPointer #desktop * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 16 16'%3E%3Cpath d='M1 1v12l3-3 2 5 2-1-2-4h5z' fill='white' stroke='black'/%3E%3C/svg%3E") 3 3, auto !important; }
+.pointer-trail { position: fixed; z-index: 1000; width: 16px; height: 16px; pointer-events: none; opacity: .55;
+  background: #fff; clip-path: polygon(0 0, 0 82%, 22% 62%, 38% 100%, 52% 92%, 36% 56%, 66% 56%); filter: drop-shadow(0 0 1px #000); }
+html.lessMotion *, html.lessMotion *::before, html.lessMotion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.lessMotion .reveal { opacity: 1; transform: none; }
+
+#hud-cross { color: var(--cross-color, #c4b550); font-size: var(--cross-size, 20px); }
+#hud-caption { position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); z-index: 6; margin: 0; padding: 6px 12px; background: #000c; color: #fff; font: 16px Verdana, sans-serif; white-space: nowrap; pointer-events: none; }
+#hud-caption[hidden], #game.away ~ #hud-caption { display: none; }
+
+#desktop #access-window { left: max(8px, calc(50% - 215px)); top: 40px; width: min(430px, calc(100% - 16px)); height: auto; max-height: calc(100% - 52px); }
+#desktop #access-window.minimized { display: none; }
+#desktop .access-body { padding: 10px; overflow-y: auto; font-size: .8rem; }
+#desktop .access-body .tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid #919b9c; }
+#desktop .access-body .tabs button { padding: 4px 9px; border: 1px solid #919b9c; border-bottom: 0; border-radius: 4px 4px 0 0; background: #f4f3ea; color: #111; }
+#desktop .access-body .tabs button[aria-selected="true"] { background: #fcfcfe; box-shadow: inset 0 3px #f8b636; }
+#desktop .access-body .pane { display: grid; gap: 12px; padding: 14px 6px; min-height: 172px; align-content: start; }
+#desktop .access-body .pane[hidden] { display: none; }
+#desktop .access-body .opt { display: flex; gap: 8px; align-items: flex-start; }
+#desktop .access-body .opt input { margin-top: 3px; accent-color: #21a121; }
+#desktop .access-body .opt small { display: block; opacity: .75; }
+#desktop .access-body .field { display: grid; gap: 4px; }
+#desktop .access-body select { padding: 4px; background: #fff; color: #111; border: 1px solid #7f9db9; }
+#desktop .access-body input[type=range] { width: 100%; accent-color: #21a121; }
+#desktop .access-body .cross-preview { display: grid; place-items: center; height: 72px; background: #6b6147; border: 1px solid #7f9db9; color: var(--cross-color); font: var(--cross-size)/1 monospace; }
+#desktop .access-actions { display: flex; justify-content: flex-end; gap: 6px; }
+#desktop .access-actions button { min-width: 76px; padding: 5px 10px; border: 1px solid #003c74; border-radius: 4px; background: linear-gradient(#fff, #f4f3ea 80%, #d6d0c4); color: #111; }
+
+/* Counter-Strike 1.6: olive panels, beveled edges, square corners, gold for whatever is active */
+html[data-scheme="cs"] #desktop { font-family: Verdana, Tahoma, sans-serif; }
+html[data-scheme="cs"] #desktop .app-window { background: #4c5844; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; border-radius: 0; padding: 3px; box-shadow: 0 0 0 1px #14170f, 4px 6px 18px #000b; }
+html[data-scheme="cs"] #desktop .app-window iframe { background: #2f352a; border: 1px solid; border-color: #282e22 #889180 #889180 #282e22; }
+html[data-scheme="cs"] #desktop .guide-body, html[data-scheme="cs"] #desktop .access-body { background: #3e4637; color: #d8ded3; border: 1px solid; border-color: #282e22 #889180 #889180 #282e22; }
+html[data-scheme="cs"] #desktop .app-bar, html[data-scheme="cs"] #desktop .app-window.active .app-bar { min-height: 26px; padding: 2px 2px 5px 6px; background: #4c5844; color: #a0aa95; text-shadow: none; font: 12px Verdana, sans-serif; }
+html[data-scheme="cs"] #desktop .app-window.active .app-bar { color: #d8ded3; }
+html[data-scheme="cs"] #desktop .app-bar img:not([src$="logo.svg"]) { filter: brightness(0) invert(.82) sepia(.3); }
+html[data-scheme="cs"] #desktop .app-bar button, html[data-scheme="cs"] #desktop .app-bar .app-close, html[data-scheme="cs"] #desktop .app-bar .app-close:hover { width: 20px; height: 20px; background: #4c5844; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; border-radius: 0; box-shadow: none; font-size: 13px; }
+html[data-scheme="cs"] #desktop .app-bar button:hover, html[data-scheme="cs"] #desktop .app-bar .app-close:hover { color: #c4b550; filter: none; }
+html[data-scheme="cs"] #desktop .guide-body h1, html[data-scheme="cs"] #desktop .guide-body h2, html[data-scheme="cs"] #desktop .guide-finished { color: #c4b550; font-family: Verdana, sans-serif; }
+html[data-scheme="cs"] #desktop .guide-body h1 { font-size: 1.05rem; }
+html[data-scheme="cs"] #desktop .guide-heading { border-top: 1px solid #282e22; box-shadow: inset 0 1px #5c6653; }
+html[data-scheme="cs"] #desktop .guide-list small { color: #a0aa95; }
+html[data-scheme="cs"] #desktop .guide-list button, html[data-scheme="cs"] #desktop .guide-games button, html[data-scheme="cs"] #desktop .access-actions button, html[data-scheme="cs"] #desktop .access-body select, html[data-scheme="cs"] #desktop .access-body .tabs button { background: #4c5844; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; border-radius: 0; box-shadow: none; }
+html[data-scheme="cs"] #desktop .guide-list button strong { background: none; color: inherit; }
+html[data-scheme="cs"] #desktop .guide-list button:hover, html[data-scheme="cs"] #desktop .guide-games button:hover, html[data-scheme="cs"] #desktop .guide-list button:focus-visible, html[data-scheme="cs"] #desktop .guide-games button:focus-visible, html[data-scheme="cs"] #desktop .guide-list .next button, html[data-scheme="cs"] #desktop .access-actions button:hover { color: #c4b550; box-shadow: none; }
+html[data-scheme="cs"] #desktop .guide-list .next button { outline: 1px solid #c4b550; }
+html[data-scheme="cs"] #desktop .guide-list button:active, html[data-scheme="cs"] #desktop .guide-games button:active { background: #3e4637; border-color: #282e22 #889180 #889180 #282e22; box-shadow: none; }
+html[data-scheme="cs"] #desktop .guide-list .mark { border-radius: 0; background: #2f352a; color: #a0aa95; border: 1px solid; border-color: #282e22 #889180 #889180 #282e22; }
+html[data-scheme="cs"] #desktop .guide-list .next .mark { background: #c4b550; color: #23281f; }
+html[data-scheme="cs"] #desktop .guide-list .done .mark { background: #5b6e3a; color: #e8e0a0; }
+html[data-scheme="cs"] #desktop .access-body .tabs { border-bottom-color: #282e22; }
+html[data-scheme="cs"] #desktop .access-body .tabs button[aria-selected="true"] { background: #3e4637; color: #c4b550; box-shadow: none; }
+html[data-scheme="cs"] #desktop .access-body input { accent-color: #c4b550 !important; }
+html[data-scheme="cs"] #desktop .access-body .cross-preview { border-color: #282e22; }
+html[data-scheme="cs"] #desktop .desk-icon { border-radius: 0; font-family: Verdana, sans-serif; }
+html[data-scheme="cs"] #desktop .desk-icon img { border-radius: 0; background-color: #4c5844; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; filter: sepia(.6) saturate(.7) brightness(1.25); }
+html[data-scheme="cs"] #desktop .desk-icon:hover, html[data-scheme="cs"] #desktop .desk-icon:focus-visible { background: #4c584488; border-color: #c4b550; color: #c4b550; }
+html[data-scheme="cs"] #desktop #taskbar { background: #4c5844; border-top: 1px solid #889180; padding: 3px; }
+html[data-scheme="cs"] #desktop .task, html[data-scheme="cs"] #desktop .task.start { align-self: stretch; height: auto; padding: 0 10px; background: #4c5844; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; border-radius: 0; box-shadow: none; text-shadow: none; font: 11px Verdana, sans-serif; }
+html[data-scheme="cs"] #desktop .task.start { gap: 7px; font-weight: 700; font-size: 12px; color: #c4b550; }
+html[data-scheme="cs"] #desktop .task:hover { color: #c4b550; filter: none; }
+html[data-scheme="cs"] #desktop .task.active { background: #3e4637; color: #c4b550; border-color: #282e22 #889180 #889180 #282e22; }
+html[data-scheme="cs"] #desktop #clock { background: #3e4637; color: #c4b550; border: 1px solid; border-color: #282e22 #889180 #889180 #282e22; font-family: Verdana, sans-serif; }
+
+html[data-scheme="olive"] #desktop .app-window { background: #ece9d8; color: #111; border-color: #8ba169; border-radius: 8px 8px 0 0; }
+html[data-scheme="olive"] #desktop .app-window iframe, html[data-scheme="olive"] #desktop .guide-body, html[data-scheme="olive"] #desktop .access-body { background: #ece9d8; color: #111; }
+html[data-scheme="olive"] #desktop .app-window .app-bar { background: #b9c19a; color: #fff; }
+html[data-scheme="olive"] #desktop .app-window.active .app-bar { background: linear-gradient(#b5c58a, #8ea05c 30%, #7d8f49 85%, #667536); }
+html[data-scheme="olive"] #desktop .guide-body h1, html[data-scheme="olive"] #desktop .guide-body h2, html[data-scheme="olive"] #desktop .guide-finished { color: #4d5e1b; }
+html[data-scheme="olive"] #desktop #taskbar { background: linear-gradient(#a7b77a, #8a9a57 15%, #7b8c48 85%, #5e6d31); }
+html[data-scheme="olive"] #desktop .task { background: #96a662; }
+html[data-scheme="olive"] #desktop .task.start { background: linear-gradient(#e59a5c, #cf7a35 45%, #b55f1d); }
+html[data-scheme="olive"] #desktop #clock { background: #9aaa66; }
+html[data-scheme="olive"] #desktop .desk-icon img { background-color: #8ba169; }
+html[data-scheme="olive"] #desktop .guide-list button, html[data-scheme="olive"] #desktop .guide-games button, html[data-scheme="olive"] #desktop .access-body button, html[data-scheme="olive"] #desktop .access-body select, html[data-scheme="olive"] #desktop .guide-list button strong { background: linear-gradient(#fff, #f4f3ea 80%, #d6d0c4); color: #111; }
+html[data-scheme="olive"] #desktop .access-body .tabs button[aria-selected="true"] { background: #ece9d8; }
+html.embed[data-scheme="olive"] { --screen: #ece9d8; --panel: #ece9d8; --inset: #ece9d8; --text: #111; --accent: #4d5e1b; --dim: #111; }
+html.embed[data-scheme="olive"] h1, html.embed[data-scheme="olive"] h2, html.embed[data-scheme="olive"] h3, html.embed[data-scheme="olive"] .h4, html.embed[data-scheme="olive"] .h5 { color: #4d5e1b; }
+
+html[data-scheme="silver"] #desktop .app-window { background: #e0dfe3; color: #111; border-color: #a5a4b8; border-radius: 8px 8px 0 0; }
+html[data-scheme="silver"] #desktop .app-window iframe, html[data-scheme="silver"] #desktop .guide-body, html[data-scheme="silver"] #desktop .access-body { background: #e0dfe3; color: #111; }
+html[data-scheme="silver"] #desktop .app-window .app-bar { background: #d6d5de; color: #111; }
+html[data-scheme="silver"] #desktop .app-window.active .app-bar { background: linear-gradient(#f5f5f9, #c4c3d3 35%, #a9a8bd 85%, #8f8ea6); }
+html[data-scheme="silver"] #desktop .guide-body h1, html[data-scheme="silver"] #desktop .guide-body h2, html[data-scheme="silver"] #desktop .guide-finished { color: #3b3b66; }
+html[data-scheme="silver"] #desktop #taskbar { background: linear-gradient(#e8e8ee, #bdbccb 15%, #a7a6b9 85%, #87869d); }
+html[data-scheme="silver"] #desktop .task { background: #8786a0; }
+html[data-scheme="silver"] #desktop .task.start { background: linear-gradient(#5eac56, #2f8a2c 55%, #246b22); }
+html[data-scheme="silver"] #desktop #clock { background: #9695ab; }
+html[data-scheme="silver"] #desktop .desk-icon img { background-color: #a5a4b8; }
+html[data-scheme="silver"] #desktop .guide-list button, html[data-scheme="silver"] #desktop .guide-games button, html[data-scheme="silver"] #desktop .access-body button, html[data-scheme="silver"] #desktop .access-body select, html[data-scheme="silver"] #desktop .guide-list button strong { background: linear-gradient(#fff, #e9e9ee 80%, #c9c8d4); color: #111; }
+html[data-scheme="silver"] #desktop .access-body .tabs button[aria-selected="true"] { background: #e0dfe3; }
+html.embed[data-scheme="silver"] { --screen: #e0dfe3; --panel: #e0dfe3; --inset: #e0dfe3; --text: #111; --accent: #3b3b66; --dim: #111; }
+html.embed[data-scheme="silver"] h1, html.embed[data-scheme="silver"] h2, html.embed[data-scheme="silver"] h3, html.embed[data-scheme="silver"] .h4, html.embed[data-scheme="silver"] .h5 { color: #3b3b66; }
+
+html[data-scheme="classic"] #desktop .app-window { background: #c0c0c0; color: #000; border-color: #808080; border-radius: 0; }
+html[data-scheme="classic"] #desktop .app-window iframe, html[data-scheme="classic"] #desktop .guide-body, html[data-scheme="classic"] #desktop .access-body { background: #c0c0c0; color: #000; }
+html[data-scheme="classic"] #desktop .app-window .app-bar { background: linear-gradient(90deg, #808080, #b5b5b5); color: #fff; }
+html[data-scheme="classic"] #desktop .app-window.active .app-bar { background: linear-gradient(90deg, #000080, #1084d0); }
+html[data-scheme="classic"] #desktop .guide-body h1, html[data-scheme="classic"] #desktop .guide-body h2, html[data-scheme="classic"] #desktop .guide-finished { color: #000080; }
+html[data-scheme="classic"] #desktop #taskbar { background: #c0c0c0; }
+html[data-scheme="classic"] #desktop .task { background: #6d6d6d; }
+html[data-scheme="classic"] #desktop .task.start { background: #3f3f3f; }
+html[data-scheme="classic"] #desktop #clock { background: #6d6d6d; }
+html[data-scheme="classic"] #desktop .desk-icon img { background-color: #808080; }
+html[data-scheme="classic"] #desktop .guide-list button, html[data-scheme="classic"] #desktop .guide-games button, html[data-scheme="classic"] #desktop .access-body button, html[data-scheme="classic"] #desktop .access-body select, html[data-scheme="classic"] #desktop .guide-list button strong { background: #c0c0c0; color: #000; }
+html[data-scheme="classic"] #desktop .access-body .tabs button[aria-selected="true"] { background: #c0c0c0; }
+html.embed[data-scheme="classic"] { --screen: #c0c0c0; --panel: #c0c0c0; --inset: #c0c0c0; --text: #000; --accent: #000080; --dim: #000; }
+html.embed[data-scheme="classic"] h1, html.embed[data-scheme="classic"] h2, html.embed[data-scheme="classic"] h3, html.embed[data-scheme="classic"] .h4, html.embed[data-scheme="classic"] .h5 { color: #000080; }
+
+html[data-scheme="classic"] #desktop button:not(.desk-icon) { border-radius: 0 !important; }
+html[data-scheme="classic"] #desktop .task.start { font-style: normal; font-size: 15px; }
+
+html[data-scheme="contrast"] #desktop .app-window { background: #000; color: #fff; border-color: #fff; border-radius: 0; }
+html[data-scheme="contrast"] #desktop .app-window iframe, html[data-scheme="contrast"] #desktop .guide-body, html[data-scheme="contrast"] #desktop .access-body { background: #000; color: #fff; }
+html[data-scheme="contrast"] #desktop .app-window .app-bar { background: #222; color: #fff; }
+html[data-scheme="contrast"] #desktop .app-window.active .app-bar { background: #5b00b5; }
+html[data-scheme="contrast"] #desktop .guide-body h1, html[data-scheme="contrast"] #desktop .guide-body h2, html[data-scheme="contrast"] #desktop .guide-finished { color: #ffff00; }
+html[data-scheme="contrast"] #desktop #taskbar { background: #000; }
+html[data-scheme="contrast"] #desktop .task { background: #222; }
+html[data-scheme="contrast"] #desktop .task.start { background: #5b00b5; }
+html[data-scheme="contrast"] #desktop #clock { background: #000; }
+html[data-scheme="contrast"] #desktop .desk-icon img { background-color: #fff; }
+html[data-scheme="contrast"] #desktop .guide-list button, html[data-scheme="contrast"] #desktop .guide-games button, html[data-scheme="contrast"] #desktop .access-body button, html[data-scheme="contrast"] #desktop .access-body select, html[data-scheme="contrast"] #desktop .guide-list button strong { background: #000; color: #fff; }
+html[data-scheme="contrast"] #desktop .access-body .tabs button[aria-selected="true"] { background: #000; }
+html.embed[data-scheme="contrast"] { --screen: #000; --panel: #000; --inset: #000; --text: #fff; --accent: #ffff00; --dim: #fff; }
+html.embed[data-scheme="contrast"] h1, html.embed[data-scheme="contrast"] h2, html.embed[data-scheme="contrast"] h3, html.embed[data-scheme="contrast"] .h4, html.embed[data-scheme="contrast"] .h5 { color: #ffff00; }
+
+html[data-scheme="contrast"] #desktop { background-image: none; background-color: #000; }
+html[data-scheme="contrast"] #desktop .task, html[data-scheme="contrast"] #desktop button:not(.desk-icon) { border: 1px solid #fff !important; border-radius: 0 !important; color: #fff !important; }
+html[data-scheme="contrast"] #desktop .guide-list .mark { background: #000; color: #ffff00; border-color: #fff; }
+html.embed[data-scheme="contrast"] { color-scheme: dark; --line: #fff; }
+html.embed[data-scheme="contrast"][data-bs-theme="dark"] { --bs-emphasis-color: #fff; --bs-heading-color: #ffff00; --bs-link-color-rgb: 255, 255, 0; }
+html.embed[data-scheme="contrast"] :is(.card, .btn, kbd, pre, .form-control, .aim-range, .accordion-item) { background: #000 !important; color: #fff !important; border: 1px solid #fff !important; }
+html.embed[data-scheme="contrast"] .accordion { --bs-accordion-bg: #000; --bs-accordion-color: #fff; --bs-accordion-btn-color: #fff; --bs-accordion-active-bg: #5b00b5; --bs-accordion-active-color: #fff; }
+html.embed[data-scheme="contrast"] .accordion-button { background: #000; color: #fff; }
+html.embed[data-scheme="contrast"] .table { --bs-table-color: #fff; --bs-table-border-color: #fff; }
+html.embed[data-scheme="contrast"] strong { color: #ffff00; }
+
+html[data-scheme="contrast"] #desktop .desk-icon img { background-color: #5b00b5; box-shadow: 0 0 0 1px #fff; }

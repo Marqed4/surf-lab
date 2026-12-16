@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History | Surf Lab</title>
+  <meta name="theme-color" content="#2f352a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/access.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-xl sticky-top">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="img/logo.svg" alt="">Surf Lab</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="getting-started.html">Getting Started</a></li><li class="nav-item"><a class="nav-link" href="tutorial.html">Tutorial</a></li><li class="nav-item"><a class="nav-link" href="play.html">Aim Trainer</a></li><li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li><li class="nav-item"><a class="nav-link" href="workshop.html">Workshop</a></li><li class="nav-item"><a class="nav-link" href="tips.html">Tips</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="counter-strike.html">History</a></li></ul>
+        <button id="install" type="button" class="btn btn-main btn-sm ms-xl-3 d-none">Install app</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4">
+<h1>A short history of surfing</h1>
+<p>How a way of falling off a roof became a game mode that has outlived several Counter-Strike games.</p>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">1</span>Before Counter-Strike</h2>
+  <p class="mb-0">Sliding on slopes was not new. Game modes built around it go back to Quake II, but they never became very popular.</p>
+</section>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">2</span>An accident on a roof</h2>
+  <p class="mb-0">Surfing in Counter-Strike is credited to Charles "Mariowned" Joyce. Playing on a map he had made called <code>ka_killbox</code>, he started sliding off the roof of a house and was able to jump to safety. So he built a map around the idea: <code>surf_the-gap</code>, a ramp leading to a small platform with a button that blew up the level.</p>
+</section>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">3</span>2004: the first surf maps</h2>
+  <p class="mb-0">The first Counter-Strike surf map was made in 2004. Joyce followed it with more complex maps such as Egypt, Christmas and Ninja. At first he had trouble getting anyone to play, and would leave servers open and wait.</p>
+</section>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">4</span>One setting changed everything</h2>
+  <p class="mb-0">The mode took off after he changed a server setting called <code>airaccelerate</code> from 10 to 100. That setting controls how much you can steer and accelerate in the air. At 100, ramps suddenly felt controllable. The surf levels on this site use high air acceleration for the same reason.</p>
+</section>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">5</span>It moved with the games</h2>
+  <p>Joyce drifted away from the community around 2008, but surfing kept going. Fan-made surf maps have appeared in each Counter-Strike since, and the idea spread to other games including Team Fortress 2. Maps are commonly sorted into difficulty tiers, with Tier 1 the easiest.</p>
+  <ul class="mb-0">
+    <li><strong>2012:</strong> Counter-Strike: Global Offensive arrives, and so does surfing in it.</li>
+    <li><strong>2017:</strong> The esports team fnatic sponsors a map, <code>surf_summer</code>, with a beach and boardwalk theme.</li>
+    <li><strong>2020:</strong> Joyce returns with a new map, <code>surf_eventide</code>.</li>
+    <li><strong>2025:</strong> SurfsUp is released, a standalone free-to-play game built around Counter-Strike style surfing.</li>
+  </ul>
+</section>
+<p class="small text-secondary">Source: <a href="https://en.wikipedia.org/wiki/Counter-Strike_surfing" target="_blank" rel="noopener">Wikipedia, "Counter-Strike surfing"</a> (CC BY-SA 4.0), retold in our own words.</p>
+<div class="d-flex justify-content-between my-5"><a class="btn" href="tips.html">Back: Tips & Resources</a><span></span></div>
+  </main>
+  <footer class="py-3"><div class="container small">Surf Lab is a student project about surfing in Counter-Strike. Not affiliated with Valve. Built with Bootstrap and Three.js (both MIT). 3D models by Quaternius, Rafael, Pichuliru (CC0) and AdamKokrito, J-Toastie, Cody Stricker (CC BY 3.0), see <a href="CREDITS.txt" target="_blank">credits</a>. Narration is a computer voice.</div></footer>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

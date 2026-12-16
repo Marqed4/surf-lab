@@ -1,0 +1,40 @@
+3D weapon models, all from poly.pizza
+
+AK rifle     Quaternius               CC0 1.0    https://poly.pizza/m/K2lXTYFSLC
+M4A4         Quaternius               CC0 1.0    https://poly.pizza/m/Bgvuu4CUMV
+M4A1         "M4 Carbine" by AdamKokrito  CC BY 3.0  https://poly.pizza/m/vx8dQfkzNM
+Desert Eagle "Rigged Deagle Gun" by Rafael  CC0 1.0    https://poly.pizza/m/VfYq08LCGm
+
+CC0 1.0:   https://creativecommons.org/publicdomain/zero/1.0/
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+
+Changes made for this site: the models are rescaled, repositioned and shown with flat shading.
+A suppressor is added to the M4A1 in code.
+
+Room props, all from poly.pizza
+
+C4           "C4" by J-Toastie             CC BY 3.0  https://poly.pizza/m/sDrFzJlbxy
+Gas mask     "Gas Mask" by Cody Stricker   CC BY 3.0  https://poly.pizza/m/365iY3sq4A2
+Barrel       "Exploding Barrel" by Quaternius CC0 1.0 https://poly.pizza/m/1orHe0kCc1
+Grenade      "Frag Grenade West" by Pichuliru CC0 1.0 https://poly.pizza/m/1aIZys4mhg
+
+Sounds are from Counter-Strike 1.6, copyright Valve Corporation. They are not freely licensed.
+Short clips, used in a non-commercial student project, cut from these YouTube uploads:
+
+AK shot            https://www.youtube.com/watch?v=9ExeadgGaqM
+AK reload          https://www.youtube.com/watch?v=ZhvA4_90NfA
+M4A4 shot          https://www.youtube.com/watch?v=AeZfTW7siEk
+M4A1 silenced shot https://www.youtube.com/watch?v=p9NI0lTM2x8
+Desert Eagle shot  https://www.youtube.com/watch?v=sBkIpzXZyT8
+Knife              https://www.youtube.com/watch?v=DNcImP3QGQM
+Footsteps          https://www.youtube.com/watch?v=Q5HioIDqSJU
+
+The karambit, bayonet and butterfly knife are modeled and animated in code for this site (js/knives.js).
+
+Team accomplishments shown at the mirror
+  Summarized from the team pages on Liquipedia Counter-Strike
+  https://liquipedia.net/counterstrike/  (text licensed CC BY-SA 3.0)
+
+History of surfing page
+  Facts from Wikipedia, "Counter-Strike surfing", retold in our own words
+  https://en.wikipedia.org/wiki/Counter-Strike_surfing  (text licensed CC BY-SA 4.0)

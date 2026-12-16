@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started | Surf Lab</title>
+  <meta name="theme-color" content="#2f352a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/access.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-xl sticky-top">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="img/logo.svg" alt="">Surf Lab</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="getting-started.html">Getting Started</a></li><li class="nav-item"><a class="nav-link" href="tutorial.html">Tutorial</a></li><li class="nav-item"><a class="nav-link" href="play.html">Aim Trainer</a></li><li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li><li class="nav-item"><a class="nav-link" href="workshop.html">Workshop</a></li><li class="nav-item"><a class="nav-link" href="tips.html">Tips</a></li><li class="nav-item"><a class="nav-link" href="counter-strike.html">History</a></li></ul>
+        <button id="install" type="button" class="btn btn-main btn-sm ms-xl-3 d-none">Install app</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4">
+<h1>Getting started</h1>
+<p>Surf is a Counter-Strike game mode with no guns and no bomb. You slide down huge ramps, fly between them and try to reach the end of the course. This page covers what you need, names the parts of a level and explains why surfing is possible.</p>
+<section class="card p-3 my-4 reveal">
+  <h2 class="h4">What you need</h2>
+  <ul>
+    <li>A computer with a keyboard and a mouse. A trackpad works for reading, but it is hard to surf with.</li>
+    <li>A current browser, such as Chrome or Edge. You do not need Steam or Counter-Strike, and there is nothing to install.</li>
+    <li>Headphones or speakers for the narration and the video. The video also has captions.</li>
+    <li>About ten minutes for the lessons and your first finished level.</li>
+  </ul>
+  <h3 class="h5">Before you start</h3>
+  <ol class="mb-0">
+    <li>Find <kbd>A</kbd>, <kbd>D</kbd> and <kbd>W</kbd> without looking down.</li>
+    <li>Set your mouse sensitivity low enough that you can turn smoothly. The <a href="workshop.html">Workshop</a> has a calculator.</li>
+    <li>Read the four short ideas below, then go to the <a href="tutorial.html">Tutorial</a>.</li>
+  </ol>
+</section>
+<figure class="reveal"><img class="figure-art" src="img/diagram-annotated.svg" alt="Annotated diagram of a surf level: 1 start platform, 2 ridge, 3 ramp face, 4 gap, 5 landing platform, 6 portal"></figure>
+<section class="card p-3 my-4 reveal">
+  <h2 class="h4"><span class="step-number">1</span>The ramp is too steep to be ground</h2>
+  <p class="mb-0">The GoldSrc and Source engines only count a surface as ground if it is flatter than about 45 degrees. A surf ramp is steeper, so as far as the game knows you are still in the air. In the air there is no friction.</p>
+</section>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">2</span>Hitting it only removes some of your speed</h2>
+  <p class="mb-0">When you touch a surface, the engine takes away the part of your speed that points into it and keeps the rest. On a ramp, gravity pulls you down, the ramp cancels the part that points into it, and what is left pushes you along. Height turns into speed.</p>
+</section>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">3</span>Strafing holds you up</h2>
+  <p class="mb-0">By itself you would slide to the bottom edge. Holding the strafe key that points into the ramp keeps pressing you against it, so you stay high. That one key is most of surfing.</p>
+</section>
+<section class="card p-3 mb-4 reveal">
+  <h2 class="h4"><span class="step-number">4</span>The keys</h2>
+  <table class="table mb-0">
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>A</kbd> <kbd>D</kbd></td><td>Strafe. These do the surfing</td></tr>
+      <tr><td><kbd>W</kbd></td><td>Run on a platform. Let go of it on a ramp and in the air</td></tr>
+      <tr><td>Mouse</td><td>Steer</td></tr>
+      <tr><td><kbd>Space</kbd> or scroll wheel</td><td>Jump</td></tr>
+      <tr><td><kbd>R</kbd> / <kbd>T</kbd></td><td>Restart the map / retry the level</td></tr>
+      <tr><td><kbd>Z</kbd> / <kbd>X</kbd></td><td>Save where you are / go back to it</td></tr>
+      <tr><td><kbd>`</kbd></td><td>Console. Try <code>map --help</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<div class="d-flex justify-content-between my-5"><a class="btn" href="index.html">Back: Home</a><a class="btn btn-main" href="tutorial.html">Next: Tutorial</a></div>
+  </main>
+  <footer class="py-3"><div class="container small">Surf Lab is a student project about surfing in Counter-Strike. Not affiliated with Valve. Built with Bootstrap and Three.js (both MIT). 3D models by Quaternius, Rafael, Pichuliru (CC0) and AdamKokrito, J-Toastie, Cody Stricker (CC BY 3.0), see <a href="CREDITS.txt" target="_blank">credits</a>. Narration is a computer voice.</div></footer>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
