@@ -1,0 +1,11 @@
+# Render Blueprint: serves the site as a free static site. There is no build step.
+services:
+  - type: web
+    name: surf-lab
+    runtime: static
+    buildCommand: echo "no build needed"
+    staticPublishPath: ./final-project
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache

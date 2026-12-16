@@ -1,0 +1,53 @@
+/* The desktop, dressed like a home PC from 2003: blue title bars, beige windows, a green start button. All CSS. */
+#desktop { font-family: Tahoma, Verdana, sans-serif; }
+
+#desktop .desk-icon { color: #fff; border-radius: 2px; font-size: 11px; text-shadow: 1px 1px 2px #000; }
+#desktop .desk-icon img { box-sizing: border-box; padding: 6px; border-radius: 7px; filter: brightness(1.5);
+  background: rgba(36, 94, 220, .9); box-shadow: 1px 2px 4px #0009; }
+#desktop .desk-icon:hover, #desktop .desk-icon:focus-visible { background: #316ac566; border-color: #7da2e0; }
+
+#desktop .app-window { background: #ece9d8; color: #111; border: 3px solid #7a96df; border-top: 0; border-radius: 8px 8px 0 0; box-shadow: 3px 5px 16px #000a; }
+#desktop .app-window.active { border-color: #0f4fd6; }
+#desktop .app-window iframe { background: #ece9d8; margin: 0; }
+#desktop .app-bar { gap: 6px; min-height: 30px; padding: 3px 5px 3px 8px; color: #fff; font: bold 13px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px 1px #0a2a78; cursor: default;
+  background: linear-gradient(#9db9ec, #7a96df 12%, #6f8bd6 85%, #5f7ac4); }
+#desktop .app-window.active .app-bar { background: linear-gradient(#3f8cf3 0, #0c5be5 9%, #0453dd 40%, #0b66f5 82%, #0a5ae0 92%, #003fb5); }
+#desktop .app-bar img { filter: brightness(0) invert(1); }
+#desktop .app-bar img[src$="logo.svg"] { filter: none; }
+#desktop .app-bar button { flex: none; width: 22px; height: 22px; padding: 0; border: 1px solid #fff; border-radius: 4px; color: #fff; font: bold 16px/1 Tahoma, sans-serif; text-shadow: none;
+  background: linear-gradient(135deg, #6f9df5, #2a5fe0 55%, #1d49b8); box-shadow: inset 0 0 3px #ffffff66; }
+#desktop .app-bar button:hover { filter: brightness(1.18); }
+#desktop .app-bar .app-close, #desktop .app-bar .app-close:hover { background: linear-gradient(135deg, #f0987f, #e0512f 55%, #b9300f); }
+
+#desktop .guide-body { background: #ece9d8; color: #111; }
+#desktop .guide-body h1, #desktop .guide-body h2 { color: #0a3a9e; font-family: "Trebuchet MS", Tahoma, sans-serif; }
+#desktop .guide-heading { border-top: 1px solid #aca899; box-shadow: inset 0 1px #fff; }
+#desktop .guide-list button, #desktop .guide-games button { color: #111; border: 1px solid #003c74; border-radius: 4px; box-shadow: none;
+  background: linear-gradient(#ffffff, #f4f3ea 80%, #d6d0c4); }
+#desktop .guide-list button strong { color: #111; font-weight: 400; }
+#desktop .guide-list button:hover, #desktop .guide-games button:hover { color: #111; box-shadow: inset 0 0 0 2px #f8b636; }
+#desktop .guide-list button:focus-visible, #desktop .guide-games button:focus-visible, #desktop .guide-list .next button { color: #111; outline: none; box-shadow: inset 0 0 0 2px #89ade4; }
+#desktop .guide-list button:active, #desktop .guide-games button:active { background: #e3dfd0; box-shadow: inset 1px 1px 3px #0003; }
+#desktop .guide-list .mark { background: #fff; color: #0a3a9e; border: 1px solid #1c5180; }
+#desktop .guide-list .next .mark { background: #316ac5; color: #fff; }
+#desktop .guide-list .done .mark { background: #fff; color: #21a121; }
+#desktop .guide-finished { color: #0a3a9e; }
+
+#desktop #taskbar { height: 34px; padding: 0; gap: 4px; border: 0;
+  background: linear-gradient(#3168d5 0, #4993e6 6%, #2562df 14%, #245edb 85%, #1941a5); }
+#desktop .task { height: 26px; border: 0; border-radius: 3px; color: #fff; font: 11px Tahoma, sans-serif; min-width: 0;
+  background: #3c81f3; box-shadow: inset 0 1px 2px #ffffff44, inset 0 -1px 2px #0004; }
+#desktop .task:hover { filter: brightness(1.12); }
+#desktop .task.active { background: #1e52b7; box-shadow: inset 1px 1px 3px #0008; }
+#desktop .task img { filter: brightness(0) invert(1); }
+#desktop .task.start { align-self: stretch; height: auto; padding: 0 22px 2px 10px; gap: 7px; border-radius: 0 13px 13px 0;
+  font: italic bold 19px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 2px 2px #0008;
+  background: linear-gradient(#5eac56 0, #3c9a39 12%, #2f8a2c 55%, #3a9d37 88%, #246b22); box-shadow: inset 0 0 6px #0006, 2px 0 4px #0005; }
+#desktop .task.start img { width: 22px; height: 22px; filter: none; }
+#desktop #clock { align-self: stretch; display: flex; align-items: center; padding: 0 14px; color: #fff; font: 11px Tahoma, sans-serif;
+  background: linear-gradient(#0c59b9 0, #19b9f3 6%, #1290e8 14%, #0f8eea 85%, #095bc9); border-left: 1px solid #092e51; }
+
+@media (max-width: 767.98px) {
+  #desktop .app-window { border-width: 0; border-radius: 0; }
+  #desktop .task.start { padding: 0 12px 2px 8px; font-size: 16px; }
+}

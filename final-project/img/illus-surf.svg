@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="How to surf, seen from behind the player. On the right side of a ramp hold A, on the left side hold D, so you always press toward the ramp. Never hold W.">
+<rect width="800" height="360" fill="#2f352a"/>
+<text x="400" y="42" font-size="24" fill="#d8ded3" font-family="Verdana,sans-serif" text-anchor="middle" font-weight="bold">How to surf: press toward the ramp</text>
+<path d="M400 90 L570 300 L230 300 Z" fill="#566b72" stroke="#d8ded3" stroke-width="2"/>
+<text x="400" y="280" font-size="16" fill="#d8ded3" font-family="Verdana,sans-serif" text-anchor="middle">ramp, from behind</text>
+<circle cx="520" cy="185" r="22" fill="#c4b550"/>
+<circle cx="280" cy="185" r="22" fill="#c4b550"/>
+<path d="M490 185 H450 M462 173 L448 185 L462 197" fill="none" stroke="#c4b550" stroke-width="5"/>
+<path d="M310 185 H350 M338 173 L352 185 L338 197" fill="none" stroke="#c4b550" stroke-width="5"/>
+<g font-family="Verdana,sans-serif" font-weight="bold" font-size="22" fill="#2f352a" text-anchor="middle"><text x="520" y="193">A</text><text x="280" y="193">D</text></g>
+<g font-family="Verdana,sans-serif" font-size="16" fill="#d8ded3" text-anchor="middle"><text x="665" y="175">On the right side,</text><text x="665" y="198">hold A</text><text x="135" y="175">On the left side,</text><text x="135" y="198">hold D</text></g>
+<text x="400" y="338" font-size="17" fill="#c4b550" font-family="Verdana,sans-serif" text-anchor="middle">Never hold W on a ramp. Let gravity do the speed.</text>
+</svg>

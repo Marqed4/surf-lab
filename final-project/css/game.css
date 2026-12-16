@@ -1,0 +1,235 @@
+/* The game page: the room, and the desktop that opens over it */
+.game-page { position: relative; height: calc(100vh - 56px); height: calc(100dvh - 56px); background: #0f0f23; overflow: hidden; }
+#game { position: absolute; inset: 0; }
+#game canvas { display: block; image-rendering: pixelated; touch-action: none; }
+#game.away { visibility: hidden; }
+#hud-cross { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #c4b550; font: 20px monospace; pointer-events: none; }
+#hud-hint { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); margin: 0; padding: 6px 10px; max-width: 92%; width: max-content; background: #000a; color: #ffb000; font: 14px monospace; text-align: center; pointer-events: none; }
+#hud-hint:empty { display: none; }
+#hud-skip { position: absolute; right: 12px; top: 10px; padding: 4px 8px; background: #000a; color: #ffb000; font: 12px monospace; }
+#hud-fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .25s; }
+#hud-fade.on { opacity: 1; }
+#hud-touch { display: none; position: absolute; left: 0; right: 0; bottom: 12px; justify-content: center; gap: 10px; }
+#hud-touch button { min-width: 54px; height: 54px; background: #000a; border: 2px solid #ffb000; color: #ffb000; font: bold 16px monospace; touch-action: none; user-select: none; }
+@media (pointer: coarse) { #hud-touch { display: flex; } }
+
+#desktop { position: absolute; inset: 0; display: flex; flex-direction: column; z-index: 20;
+  background: #3a4233; }
+#desktop[hidden] { display: none; }
+#desktop-icons { position: absolute; top: 12px; left: 12px; display: grid; gap: 6px; z-index: 1; }
+.desk-icon { width: 84px; padding: 6px 4px; background: none; border: 1px solid transparent; border-radius: 0; color: #d8ded3; font-size: .78rem; text-align: center; }
+.desk-icon img { width: 40px; height: 40px; display: block; margin: 0 auto 4px; }
+.desk-icon:hover, .desk-icon:focus-visible { background: #ffffff1a; border-color: #ffffff33; outline: none; }
+
+#desktop-windows { position: relative; flex: 1; min-height: 0; }
+.app-window { position: absolute; width: min(760px, 78%); height: min(560px, 92%); display: flex; flex-direction: column; background: #4c5844; border: 1px solid #282e22; border-radius: 0; box-shadow: 0 12px 40px #000a; overflow: hidden; }
+.app-window.active { border-color: #c4b550; }
+.app-window.minimized { display: none; }
+.app-window iframe { flex: 1; width: 100%; border: 0; background: #0f0f23; }
+.app-window.dragging iframe { pointer-events: none; }
+.app-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #3e4637; cursor: grab; user-select: none; font-size: .9rem; touch-action: none; }
+.app-bar img { width: 18px; height: 18px; }
+.app-bar span { flex: 1; }
+.app-bar button { width: 28px; height: 24px; border: 0; border-radius: 4px; background: #ffffff14; color: #fff; line-height: 1; }
+.app-bar button:hover { background: #ffffff33; }
+.app-bar .app-close:hover { background: #d9455f; }
+
+.guide { left: calc(100% - min(380px, 92%) - 24px); top: 24px; width: min(380px, 92%); height: auto; max-height: 92%; border-color: #c4b550; z-index: 5; }
+.guide-body { padding: 14px 16px 16px; overflow-y: auto; }
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.guide-list button { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px 10px; background: #3e4637; border: 1px solid #5c6653; border-radius: 0; color: #d8ded3; }
+.guide-list button:hover { border-color: #c4b550; }
+.guide-list small { display: block; color: #a0aa95; }
+.guide-list .mark { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #5c6653; display: grid; place-items: center; font-weight: 700; }
+.guide-list .next button { border-color: #c4b550; box-shadow: 0 0 0 2px #c4b55044; }
+.guide-list .next .mark { background: #c4b550; color: #4c5844; }
+.guide-list .done .mark { background: #5b6e3a; }
+.guide-finished { margin: 12px 0 0; color: #c4b550; }
+
+#taskbar { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px; background: #4c5844; border-top: 1px solid #5c6653; z-index: 2; }
+#taskbar-apps { flex: 1; display: flex; gap: 4px; overflow-x: auto; }
+.task { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; background: #3e4637; border: 1px solid transparent; border-radius: 0; color: #d8ded3; font-size: .82rem; white-space: nowrap; }
+.task img { width: 16px; height: 16px; }
+.task.active { border-color: #c4b550; }
+#clock { color: #a0aa95; font-size: .82rem; padding-left: 6px; }
+
+@media (max-width: 767.98px) {
+  .app-window { inset: 0 0 0 0 !important; width: auto; height: auto; max-height: none; border-radius: 0; }
+  .guide { left: 0; top: 0; }
+  #desktop-icons { grid-template-columns: repeat(3, 84px); }
+}
+@media (prefers-reduced-motion: reduce) { #game canvas { transition: none; } }
+
+
+/* Source-style heads-up display and start menu */
+#hud-stats { position: absolute; left: 16px; bottom: 14px; display: flex; gap: 10px; pointer-events: none; }
+#hud-stats span { display: flex; align-items: baseline; gap: 8px; padding: 6px 12px; background: #0008; border-radius: 0; color: #ffb000; font: bold 30px Verdana, sans-serif; text-shadow: 0 0 8px #ff8c00; }
+#hud-stats small { font-size: 10px; letter-spacing: 1px; }
+#hud-menu { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; padding: 0 8%; background: linear-gradient(90deg, #000d, #0004); color: #e6e6e6; font-family: Verdana, sans-serif; overflow-y: auto; }
+#hud-menu[hidden] { display: none; }
+#hud-menu strong { font-size: clamp(24px, 4vw, 42px); letter-spacing: 1px; }
+#hud-menu .tagline { margin: -10px 0 0; max-width: 34rem; font-size: 13px; line-height: 1.6; color: #a0aa95; }
+.vgui button.primary { color: #c4b550; padding-block: 10px; }
+/* Buttons and panel in the style of the old VGUI menus */
+.vgui { display: flex; flex-direction: column; gap: 6px; width: min(330px, 100%); padding: 8px 10px 12px; background: #4c5844f2; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; font-size: 12px; }
+.vgui-title { color: #d8ded3; padding-bottom: 4px; border-bottom: 1px solid #282e22; }
+.vgui button, #hud-menu-open { padding: 6px 10px; text-align: left; background: #4c5844; color: #d8ded3; border: 1px solid; border-radius: 0; border-color: #889180 #282e22 #282e22 #889180; font: 12px Verdana, sans-serif; }
+.vgui button:hover, .vgui button:focus-visible, #hud-menu-open:hover { color: #c4b550; outline: none; }
+.vgui button:active, #hud-menu-open:active { border-color: #282e22 #889180 #889180 #282e22; background: #3e4637; }
+.vgui label { display: flex; justify-content: space-between; margin-top: 6px; color: #d8ded3; }
+.vgui output { color: #c4b550; }
+.vgui input[type=range] { width: 100%; accent-color: #c4b550; }
+.vgui .keys { margin: 4px 0 0; font-size: 10px; line-height: 1.8; color: #a0aa95; }
+.vgui label.vgui-check { justify-content: flex-start; align-items: center; gap: 8px; }
+.vgui-check input { accent-color: #c4b550; }
+#hud-trophies { position: absolute; z-index: 2; top: 50%; right: 18px; transform: translateY(-50%); width: min(290px, 42vw); padding: 12px 14px; pointer-events: none; background: #4c5844e6; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; font: 12px/1.45 Verdana, sans-serif; }
+#hud-trophies[hidden] { display: none; }
+#hud-trophies h2 { margin: 0 0 8px; font-size: 14px; color: #c4b550; }
+#hud-trophies ul { margin: 0 0 8px; padding-left: 16px; }
+#hud-trophies li { margin: 4px 0; }
+#hud-trophies small { color: #a0aa95; font-size: 10px; }
+#hud-keys { margin-top: 6px; color: #d8ded3; }
+#hud-keys summary { cursor: pointer; }
+#hud-keys div { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; }
+#hud-keys label { align-items: center; gap: 10px; margin: 0; }
+#hud-keys label button { min-width: 6.5em; text-align: center; padding: 3px 8px; color: #c4b550; }
+#hud-keys p { margin: 0; color: #e8a090; font-size: 11px; }
+#hud-menu-open { position: absolute; right: 12px; top: 42px; z-index: 4; }
+#hud-info { position: absolute; right: 16px; bottom: 14px; color: #ffb000; font: bold 16px Verdana, sans-serif; text-align: right; text-shadow: 0 0 8px #ff8c00; white-space: pre; pointer-events: none; }
+#hud-skip { z-index: 6; }
+@media (max-width: 767.98px) { #hud-stats { display: none; } .vgui .keys { display: none; } #hud-info { bottom: 130px; font-size: 12px; } }
+
+.desk-icon img, .app-bar img, .task img { filter: grayscale(1); }
+#figure-install, img[src$="illus-install.svg"] { filter: sepia(.55) saturate(.45); }
+
+/* The home page is the computer itself, so it has no site menu */
+.game-home nav.navbar.sticky-top { display: none !important; }
+.game-home .game-page { height: 100vh; height: 100dvh; }
+.guide-heading { margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid #282e22; }
+.guide-games { display: grid; gap: 6px; }
+.guide-games button { padding: 8px 10px; text-align: left; background: #3e4637; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; font-size: .85rem; }
+.guide-games button:hover, .guide-games button:focus-visible { color: #c4b550; outline: none; }
+
+/* Keep every choice on screen without scrolling */
+.guide { top: 12px; max-height: calc(100% - 24px); }
+.guide-body { padding-block: 10px; }
+.guide-list { gap: 4px; }
+.guide-list button { padding: 4px 10px; }
+.guide-heading { margin: 10px 0 6px; padding-top: 8px; }
+.guide-games { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.guide-games button { padding: 6px; text-align: center; font-size: .75rem; }
+@media (max-width: 767.98px) { .guide { top: 0; max-height: none; } }
+
+.app-bar img[src$="logo.svg"], .task img[src$="logo.svg"] { filter: none; }
+
+#hud-esc { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 4; padding: 8px 14px; background: #4c5844f2; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; color: #d8ded3; font: 14px Verdana, sans-serif; white-space: nowrap; pointer-events: none; }
+#hud-esc[hidden] { display: none; }
+#hud-esc kbd { padding: 2px 7px; background: #3e4637; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; color: #c4b550; font: bold 14px Verdana, sans-serif; }
+/* The wallpaper, at 85% of the size that would fit, with empty background around it */
+#desktop { background: #14160f; }
+#desktop::before { content: ""; position: absolute; inset: 7.5%; z-index: -1; pointer-events: none; background: url("../img/wallpaper.png") center / contain no-repeat; image-rendering: pixelated; }
+html[data-scheme="contrast"] #desktop::before { display: none; }
+
+
+.guide-games { grid-template-columns: repeat(2, 1fr); }
+.guide-list small { display: none; }
+
+.vgui-label { margin-top: 4px; color: #d8ded3; }
+.vgui-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vgui .vgui-levels button { padding: 6px; font-size: 11px; }
+
+.vgui-group { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin: 2px 0 0; padding: 6px 8px 8px; border: 1px solid; border-color: #282e22 #889180 #889180 #282e22; }
+.vgui-group legend { float: none; width: auto; margin: 0; padding: 0 4px; font-size: 12px; color: #d8ded3; }
+.vgui-group label { display: flex; align-items: center; justify-content: flex-start; gap: 6px; color: #d8ded3; }
+.vgui-group input { accent-color: #c4b550; }
+.vgui-group .vgui-slide { grid-column: 1 / -1; }
+.vgui-group .vgui-slide input { flex: 1; min-width: 0; }
+
+/* Pinned apps: the site's Bootstrap nav, living in the taskbar. A menu button on small screens. */
+#desktop #taskbar { position: relative; z-index: 100000; }
+#pins.navbar { --bs-navbar-padding-y: 0; --bs-navbar-nav-link-padding-x: 0; flex: none; align-self: stretch; padding: 0; flex-wrap: nowrap; }
+#pins .navbar-nav { gap: 3px; }
+#desktop #pins.navbar { min-height: 0; background: none; border: 0; }
+#desktop #pins .nav-item > .task, #desktop #pins .navbar-toggler.task { min-height: 27px; }
+#pins .nav-item { display: flex; flex-direction: column; justify-content: center; }
+#pins .navbar-toggler { font-size: 16px; }
+#pins .dropdown-menu { --bs-dropdown-min-width: 11rem; --bs-dropdown-bg: #fff; --bs-dropdown-link-color: #111; --bs-dropdown-link-hover-color: #fff; --bs-dropdown-link-hover-bg: #2a5bbd; --bs-dropdown-border-color: #0c327d; --bs-dropdown-border-radius: 0; --bs-dropdown-font-size: 12px; margin: 0 0 2px; box-shadow: 2px 2px 6px #0007; }
+#pins .dropdown-item:focus-visible { color: #fff; background: #2a5bbd; outline: none; }
+html[data-scheme="cs"] #pins .dropdown-menu { --bs-dropdown-bg: #4c5844; --bs-dropdown-link-color: #d8ded3; --bs-dropdown-link-hover-color: #c4b550; --bs-dropdown-link-hover-bg: #3e4637; --bs-dropdown-border-color: #889180; font-family: Verdana, sans-serif; }
+html[data-scheme="cs"] #pins .dropdown-item:focus-visible { color: #c4b550; background: #3e4637; }
+html[data-scheme="contrast"] #pins .dropdown-menu { --bs-dropdown-bg: #000; --bs-dropdown-link-color: #fff; --bs-dropdown-link-hover-color: #ffff00; --bs-dropdown-link-hover-bg: #5b00b5; --bs-dropdown-border-color: #fff; }
+html[data-scheme="contrast"] #desktop #pins .dropdown-item { border: 0 !important; }
+@media (max-width: 991.98px) {
+  #pins.navbar { position: static; }
+  #pins .navbar-collapse { position: absolute; left: 0; bottom: 100%; width: min(270px, 100%); max-height: calc(100dvh - 60px); overflow-y: auto; }
+  #pins .navbar-nav { padding: 6px; gap: 4px; background: #4c5844; border: 1px solid #889180; }
+  #desktop #pins .nav-item > .task { height: 38px; width: 100%; justify-content: flex-start; }
+  #pins .navbar-nav .dropdown-menu { margin: 3px 0; box-shadow: none; }
+  #pins .dropdown-item { padding-block: 9px; }
+}
+@media (max-width: 575.98px) {
+  #desktop #clock, #desktop #taskbar > .task:not(.start):not(#stand-up) { display: none; }
+}
+
+/* Map picker at the start of a map, and the console */
+#hud-maps, #hud-console { position: absolute; z-index: 4; background: #4c5844ee; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; font: 12px Verdana, sans-serif; }
+#hud-maps[hidden], #hud-console[hidden] { display: none; }
+#hud-maps { left: 16px; top: 16px; width: 238px; padding: 8px; }
+#hud-maps h2 { margin: 0 0 6px; font-size: 12px; color: #c4b550; }
+#hud-maps div { display: grid; gap: 3px; }
+#hud-maps button { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: center; padding: 4px 6px; text-align: left; background: #4c5844; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; font: 12px Verdana, sans-serif; }
+#hud-maps button:hover, #hud-maps button:focus-visible { color: #c4b550; outline: none; }
+#hud-maps button.here { background: #3e4637; color: #c4b550; border-color: #282e22 #889180 #889180 #282e22; }
+#hud-maps kbd { padding: 0; background: none; color: #c4b550; font: bold 11px Verdana, sans-serif; text-align: center; }
+#hud-maps small { font-size: 10px; color: #a0aa95; }
+#hud-maps p { margin: 7px 0 0; font-size: 10px; line-height: 1.7; color: #a0aa95; }
+#hud-maps p kbd, #hud-maps code { color: #c4b550; font-size: 10px; }
+#hud-console { left: 50%; top: 10%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); padding: 3px; z-index: 8; }
+#hud-console header { display: flex; justify-content: space-between; align-items: center; padding: 1px 3px 4px 5px; }
+#hud-console header button { width: 20px; height: 20px; padding: 0; background: #4c5844; color: #d8ded3; border: 1px solid; border-color: #889180 #282e22 #282e22 #889180; line-height: 1; }
+#hud-console pre { height: min(260px, 40vh); margin: 0 0 3px; padding: 8px; overflow-y: auto; background: #3e4637; color: #d8ded3; border: 1px solid; border-color: #282e22 #889180 #889180 #282e22; font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; }
+#hud-console form { display: flex; align-items: center; gap: 6px; padding: 0 0 0 8px; background: #3e4637; border: 1px solid; border-color: #282e22 #889180 #889180 #282e22; }
+#hud-console label { color: #c4b550; font: bold 13px Consolas, monospace; }
+#hud-console input { flex: 1; min-width: 0; padding: 6px 4px; background: none; color: #fff; border: 0; outline: none; font: 13px Consolas, monospace; }
+#hud-console input::placeholder { color: #a0aa95; }
+@media (max-width: 767.98px) { #hud-maps { left: 8px; top: 48px; width: 200px; } #hud-maps small { display: none; } }
+
+/* Spray range crosshair: opens up when you fire or move, like 1.6. The hit marker flashes on a hit. */
+#hud-xhair, #hud-hit { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+#hud-xhair { --gap: 5px; --len: calc(var(--cross-size, 20px) * 0.42); }
+#hud-xhair[hidden] { display: none; }
+#hud-xhair i { position: absolute; background: var(--cross-color, #c4b550); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); }
+#hud-xhair i:nth-child(-n + 2) { left: -1px; width: 2px; height: var(--len); }
+#hud-xhair i:nth-child(n + 3) { top: -1px; height: 2px; width: var(--len); }
+#hud-xhair i:nth-child(1) { bottom: var(--gap); }
+#hud-xhair i:nth-child(2) { top: var(--gap); }
+#hud-xhair i:nth-child(3) { right: var(--gap); }
+#hud-xhair i:nth-child(4) { left: var(--gap); }
+#hud-hit { opacity: 0; }
+#hud-hit i { position: absolute; left: -1px; top: -6px; width: 2px; height: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55); }
+#hud-hit.bull i { background: #ff3b30; }
+#hud-hit i:nth-child(1) { transform: rotate(-45deg) translateY(-17px); }
+#hud-hit i:nth-child(2) { transform: rotate(45deg) translateY(-17px); }
+#hud-hit i:nth-child(3) { transform: rotate(135deg) translateY(-17px); }
+#hud-hit i:nth-child(4) { transform: rotate(-135deg) translateY(-17px); }
+
+/* The 1.6 buy menu in the spray range */
+:is(#hud-buy, #hud-bots) { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); z-index: 5; width: min(300px, calc(100% - 48px)); padding: 10px; background: rgba(20, 20, 14, 0.82); border: 1px solid #8c8454; color: #ffb000; font: bold 14px Verdana, sans-serif; }
+:is(#hud-buy, #hud-bots)[hidden] { display: none; }
+:is(#hud-buy, #hud-bots) h2 { display: flex; justify-content: space-between; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid #8c8454; font: bold 15px Verdana, sans-serif; color: #ffb000; }
+:is(#hud-buy, #hud-bots) button { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; width: 100%; margin-top: 4px; padding: 7px 8px; background: transparent; border: 1px solid transparent; color: #ffb000; font: inherit; text-align: left; }
+:is(#hud-buy, #hud-bots) button:hover, :is(#hud-buy, #hud-bots) button:focus-visible { background: rgba(255, 176, 0, 0.14); border-color: #8c8454; outline: none; }
+:is(#hud-buy, #hud-bots) kbd { padding: 0; background: none; box-shadow: none; color: #fff; font: inherit; }
+:is(#hud-buy, #hud-bots) b { font-weight: bold; }
+:is(#hud-buy, #hud-bots) small { color: #d8c98a; font-size: 12px; }
+
+/* Surf: speed under the crosshair, and the keys being held */
+#hud-surf { position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); text-align: center; pointer-events: none; font-family: Verdana, sans-serif; color: #ffb000; text-shadow: 0 1px 2px #000c; }
+#hud-surf[hidden] { display: none; }
+#hud-surf b { font-size: 30px; font-variant-numeric: tabular-nums; transition: color .2s; }
+#hud-surf b.up { color: #8fe06f; }
+#hud-surf b.down { color: #ff7a5c; }
+#hud-surf small { margin-left: 5px; font-size: 11px; }
+#hud-surf div { display: flex; gap: 4px; justify-content: center; margin-top: 5px; }
+#hud-surf i { min-width: 24px; padding: 3px 5px; font: bold 10px Verdana, sans-serif; color: #fff8; background: #0006; border: 1px solid #fff2; text-shadow: none; }
+#hud-surf i.on { color: #1b1c14; background: #ffb000; border-color: #ffb000; }

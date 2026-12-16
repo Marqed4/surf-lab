@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en" data-bs-theme="dark">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Home | Surf Lab</title>
+
+  <meta name="theme-color" content="#2f352a">
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/xp.css">
+
+  <link rel="stylesheet" href="css/access.css">
+</head>
+
+<body class="game-home">
+
+  <nav class="navbar navbar-expand-xl sticky-top">
+
+    <div class="container-fluid px-3">
+
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="img/logo.svg" alt="">Surf Lab</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+
+      <div class="collapse navbar-collapse" id="menu">
+
+        <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="getting-started.html">Getting Started</a></li><li class="nav-item"><a class="nav-link" href="tutorial.html">Tutorial</a></li><li class="nav-item"><a class="nav-link" href="play.html">Aim Trainer</a></li><li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li><li class="nav-item"><a class="nav-link" href="workshop.html">Workshop</a></li><li class="nav-item"><a class="nav-link" href="tips.html">Tips</a></li><li class="nav-item"><a class="nav-link" href="counter-strike.html">History</a></li></ul>
+
+        <button id="install" type="button" class="btn btn-main btn-sm ms-xl-3 d-none">Install app</button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <main class="game-page">
+
+  <div id="game" role="application" aria-label="A small 3D room with a computer. Use WASD to walk, the mouse or arrow keys to look around, and press E at the desk.">
+    <div id="hud-cross" aria-hidden="true">+</div>
+    <div id="hud-xhair" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+    <div id="hud-hit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p id="hud-hint" role="status"></p>
+    <div id="hud-stats" aria-hidden="true"><span><small>HEALTH</small>100</span><span><small>SUIT</small>100</span></div>
+    <div id="hud-info"></div>
+    <div id="hud-esc" hidden>Press <kbd>Esc</kbd> to get your cursor back</div>
+    <div id="hud-menu" hidden>
+      <strong>Come use the computer.</strong>
+      <p class="tagline">Learn to surf, then go play some.</p>
+      <div class="vgui" role="dialog" aria-label="Game menu">
+        <button type="button" class="primary" data-resume>Resume (Esc)</button>
+        <button type="button" class="primary" data-computer>Use the computer</button>
+        <div class="vgui-title">1.6 vibes</div>
+        <button type="button" data-map="lab">Walk around</button>
+        <button type="button" data-map="spray">Spray control training</button>
+        <button type="button" data-map="botz">Aim bots (360)</button>
+        <span class="vgui-label" id="surf-label">Surf</span>
+        <div class="vgui-levels" role="group" aria-labelledby="surf-label">
+          <button type="button" data-map="surf" data-level="basics">Basics</button>
+          <button type="button" data-map="surf" data-level="sakura">Sakura &middot; easy</button>
+          <button type="button" data-map="surf" data-level="torii">Torii &middot; medium</button>
+          <button type="button" data-map="surf" data-level="yozakura">Yozakura &middot; hard</button>
+          <button type="button" data-map="surf" data-level="fuji">Fuji &middot; expert</button>
+        </div>
+        <label for="hud-sens">Mouse sensitivity <output id="hud-sens-value"></output></label>
+        <input type="range" id="hud-sens" min="0.1" max="10" step="0.05">
+        <fieldset class="vgui-group">
+          <legend>Viewmodel</legend>
+          <label><input type="checkbox" id="vm-show" checked> Show weapon</label>
+          <label><input type="checkbox" id="vm-left"> Left handed</label>
+          <label><input type="checkbox" id="vm-tracers" checked> Tracers</label>
+          <label class="vgui-slide">Distance <input type="range" id="vm-away" min="-0.06" max="0.14" step="0.01" value="0"></label>
+        </fieldset>
+        <label class="vgui-check"><input type="checkbox" id="hud-bhop" checked> Easy bhop (hold Space)</label>
+        <label class="vgui-check"><input type="checkbox" id="hud-sharp"> Sharp graphics</label>
+        <details id="hud-keys"><summary>Key bindings</summary><div></div></details>
+        <p class="keys" id="hud-keys-summary"></p>
+      </div>
+    </div>
+    <button type="button" id="hud-menu-open">Menu</button>
+    <div id="hud-touch">
+      <button type="button" data-key="ArrowLeft" aria-label="Turn left">&#9664;</button>
+      <button type="button" data-key="KeyW" aria-label="Walk forward">&#9650;</button>
+      <button type="button" data-key="KeyS" aria-label="Walk back">&#9660;</button>
+      <button type="button" data-key="ArrowRight" aria-label="Turn right">&#9654;</button>
+      <button type="button" data-key="KeyE" aria-label="Use the computer or shoot">USE</button>
+    </div>
+    <a id="hud-skip" href="#" onclick="roomScene.computer(); return false;">Skip to the computer</a>
+    <div id="hud-fade" aria-hidden="true"></div>
+  </div>
+
+  <noscript><p class="p-4">This page is a small game. It needs JavaScript. You can still read the lessons from the menu above.</p></noscript>
+
+
+
+  <div id="desktop" hidden>
+
+    <div id="desktop-icons" aria-label="Desktop icons"></div>
+
+    <div id="desktop-windows">
+
+      <section id="guide" class="app-window guide" aria-label="Start here">
+
+        <header class="app-bar" id="guide-bar"><img src="img/logo.svg" alt=""><span>Start here</span><button type="button" id="guide-min" class="app-min" aria-label="Minimize">–</button></header>
+
+        <div class="guide-body">
+
+          <h1 class="h5">Come use the computer</h1>
+
+          <p>You will learn to surf in Counter-Strike: get on a ramp, hold your height, air strafe across gaps and finish a course. Follow the six steps, or go play.</p>
+
+          <ol id="guide-list" class="guide-list"></ol>
+
+          <p id="guide-done" hidden class="guide-finished">All six steps opened. gl hf.</p>
+          <h2 class="h6 guide-heading">Or go play</h2>
+          <div class="guide-games">
+            <button type="button" data-play="surf">Surf</button>
+            <button type="button" id="guide-howto">History of surf</button>
+            <button type="button" data-play="lab">Walk around</button>
+            <button type="button" data-play="spray">Spray control training</button>
+            <button type="button" data-play="botz">Aim bots</button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <div id="taskbar">
+
+      <button type="button" id="guide-button" class="task start"><img src="img/logo.svg" alt="">start</button>
+
+      <nav id="pins" class="navbar navbar-expand-lg" aria-label="Main">
+        <button class="navbar-toggler task" type="button" data-bs-toggle="collapse" data-bs-target="#pins-menu" aria-controls="pins-menu" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">&#9776;</span></button>
+        <div class="collapse navbar-collapse" id="pins-menu">
+          <ul class="navbar-nav">
+            <li class="nav-item dropup">
+              <button type="button" class="task dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Learn</button>
+              <ul class="dropdown-menu">
+                <li><button type="button" class="dropdown-item" data-app="getting-started">Getting Started</button></li><li><button type="button" class="dropdown-item" data-app="tutorial">Tutorial</button></li><li><button type="button" class="dropdown-item" data-app="practice">Practice quiz</button></li><li><button type="button" class="dropdown-item" data-app="tips">Tips</button></li>
+              </ul>
+            </li>
+            <li class="nav-item dropup">
+              <button type="button" class="task dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Surf</button>
+              <ul class="dropdown-menu">
+                <li><button type="button" class="dropdown-item" data-play="surf" data-level="basics">Basics</button></li><li><button type="button" class="dropdown-item" data-play="surf" data-level="sakura">Sakura &middot; easy</button></li><li><button type="button" class="dropdown-item" data-play="surf" data-level="torii">Torii &middot; medium</button></li><li><button type="button" class="dropdown-item" data-play="surf" data-level="yozakura">Yozakura &middot; hard</button></li><li><button type="button" class="dropdown-item" data-play="surf" data-level="fuji">Fuji &middot; expert</button></li>
+              </ul>
+            </li>
+            <li class="nav-item dropup">
+              <button type="button" class="task dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Train</button>
+              <ul class="dropdown-menu">
+                <li><button type="button" class="dropdown-item" data-app="play">Aim Trainer</button></li><li><button type="button" class="dropdown-item" data-play="spray">Spray control</button></li><li><button type="button" class="dropdown-item" data-play="botz">Aim bots (360)</button></li><li><button type="button" class="dropdown-item" data-app="workshop">Sensitivity workshop</button></li>
+              </ul>
+            </li>
+            <li class="nav-item"><button type="button" class="task" data-app="counter-strike">History</button></li>
+            <li class="nav-item"><button type="button" class="task" data-play="lab">Walk around</button></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div id="taskbar-apps"></div>
+
+      <button type="button" id="stand-up" class="task">Stand up (Esc)</button>
+
+      <span id="clock"></span>
+
+    </div>
+
+  </div>
+
+</main>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+
+  <script src="vendor/three.min.js"></script>
+
+  <script src="js/app.js"></script>
+
+  <script src="js/sounds.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/binds.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/game.js"></script>
+
+  <script src="vendor/GLTFLoader.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/knives.js"></script>
+  <script src="js/chars.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/boom.js"></script>
+  <script src="js/decor.js"></script>
+  <script src="js/mirror.js"></script>
+  <script src="js/pc.js"></script>
+  <script src="js/console.js"></script>
+  <script src="js/desktop.js"></script>
+
+</body>
+
+</html>
+

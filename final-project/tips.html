@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tips & Resources | Surf Lab</title>
+  <meta name="theme-color" content="#2f352a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/access.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-xl sticky-top">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="img/logo.svg" alt="">Surf Lab</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="getting-started.html">Getting Started</a></li><li class="nav-item"><a class="nav-link" href="tutorial.html">Tutorial</a></li><li class="nav-item"><a class="nav-link" href="play.html">Aim Trainer</a></li><li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li><li class="nav-item"><a class="nav-link" href="workshop.html">Workshop</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="tips.html">Tips</a></li><li class="nav-item"><a class="nav-link" href="counter-strike.html">History</a></li></ul>
+        <button id="install" type="button" class="btn btn-main btn-sm ms-xl-3 d-none">Install app</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4">
+<h1>Tips and resources</h1>
+<h2 class="h4 mt-4">Common mistakes</h2>
+<div class="accordion" id="mistakes">
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m1" aria-expanded="false" aria-controls="m1">I slide straight off the ramp</button></h3><div id="m1" class="accordion-collapse collapse" data-bs-parent="#mistakes"><div class="accordion-body">You are probably holding W, or pressing the wrong strafe key. Let go of W and hold the key that points into the ramp.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m2" aria-expanded="false" aria-controls="m2">I stop dead when I touch the ramp</button></h3><div id="m2" class="accordion-collapse collapse" data-bs-parent="#mistakes"><div class="accordion-body">You are hitting it head on. Come in along the slope, moving the same direction the ramp goes.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m3" aria-expanded="false" aria-controls="m3">I keep flying over the top</button></h3><div id="m3" class="accordion-collapse collapse" data-bs-parent="#mistakes"><div class="accordion-body">You are pressing in too hard for too long. Let go of the strafe key for a moment as you near the ridge.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m4" aria-expanded="false" aria-controls="m4">I never make the gap</button></h3><div id="m4" class="accordion-collapse collapse" data-bs-parent="#mistakes"><div class="accordion-body">You left the ramp too low or too slow. Ride the upper half, and look where you want to land before you leave.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m5" aria-expanded="false" aria-controls="m5">My steering is jerky</button></h3><div id="m5" class="accordion-collapse collapse" data-bs-parent="#mistakes"><div class="accordion-body">Move the mouse in one smooth arc. If small movements throw you off, lower your sensitivity in the Workshop.</div></div></div>
+</div>
+<h2 class="h4 mt-5">Helpful advice</h2>
+<ul>
+  <li>Finish Basics without worrying about time. Speed comes from being smooth.</li>
+  <li>Watch the speed under your crosshair. Green means you are gaining, red means you are losing.</li>
+  <li>Use <kbd>Z</kbd> and <kbd>X</kbd> on the one jump you keep missing. Ten tries in a minute beat ten full runs.</li>
+  <li>Once you can finish a map, compare your split times level by level.</li>
+</ul>
+<h2 class="h4 mt-4">Learn more</h2>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Counter-Strike_surfing" target="_blank" rel="noopener">Counter-Strike surfing on Wikipedia</a></li>
+  <li><a href="https://developer.valvesoftware.com/wiki/Surf" target="_blank" rel="noopener">Surf on the Valve Developer Community wiki</a></li>
+</ul>
+<div class="d-flex justify-content-between my-5"><a class="btn" href="workshop.html">Back: Workshop</a><a class="btn btn-main" href="counter-strike.html">Next: History</a></div>
+  </main>
+  <footer class="py-3"><div class="container small">Surf Lab is a student project about surfing in Counter-Strike. Not affiliated with Valve. Built with Bootstrap and Three.js (both MIT). 3D models by Quaternius, Rafael, Pichuliru (CC0) and AdamKokrito, J-Toastie, Cody Stricker (CC BY 3.0), see <a href="CREDITS.txt" target="_blank">credits</a>. Narration is a computer voice.</div></footer>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
